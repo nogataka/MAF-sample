@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "maf-coding-agent"
+version = "0.1.0"
+description = "CLI coding agent built on Microsoft Agent Framework with multi-provider support."
+readme = "README.md"
+authors = [
+  { name = "nogataka" }
+]
+requires-python = ">=3.10"
+dependencies = [
+  "agent-framework>=0.2.0b1",
+  "typer>=0.12.3",
+  "rich>=13.7.1",
+  "pydantic>=2.8.2",
+  "python-dotenv>=1.0.1",
+  "anthropic>=0.28.0",
+  "openai>=1.35.0"
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.2.0",
+  "pytest-asyncio>=0.23.6"
+]
+
+[project.scripts]
+maf-coding-agent = "coding_agent.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["coding_agent*"]
